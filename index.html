@@ -1,0 +1,2799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete SQL Guide - All Topics & Functions</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
+            color: white;
+            text-align: center;
+            padding: 1.2rem 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.3rem;
+        }
+        
+        .header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .mobile-menu-btn {
+            display: block;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+        
+        .container {
+            max-width: 100%;
+            margin: 1rem auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+        
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1.2rem;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: -100%;
+            width: 85%;
+            max-width: 300px;
+            z-index: 1000;
+            transition: left 0.3s ease;
+            overflow-y: auto;
+        }
+        
+        .sidebar.active {
+            left: 0;
+        }
+        
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+        
+        .overlay.active {
+            display: block;
+        }
+        
+        .topic-list {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .topic-list li {
+            padding: 0.8rem;
+            margin-bottom: 0.4rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            display: flex;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+        
+        .topic-list li i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+        
+        .topic-list li:hover {
+            background: #e8f0fe;
+            border-left-color: #1a73e8;
+        }
+        
+        .topic-list li.active {
+            background: #e8f0fe;
+            border-left-color: #1a73e8;
+            color: #1a73e8;
+            font-weight: 600;
+        }
+        
+        .content {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            min-height: 500px;
+            animation: fadeIn 0.5s ease;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .topic-header {
+            border-bottom: 2px solid #e8f0fe;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            width: 100%;
+        }
+        
+        .topic-header h2 {
+            color: #1a73e8;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .topic-header h2 i {
+            margin-right: 10px;
+        }
+        
+        .topic-description {
+            color: #666;
+            font-size: 0.95rem;
+            width: 100%;
+        }
+        
+        .section {
+            margin-bottom: 1.5rem;
+            width: 100%;
+        }
+        
+        .section-title {
+            color: #1a73e8;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e8f0fe;
+            width: 100%;
+        }
+        
+        .sample-table {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid #e0e0e0;
+            overflow-x: auto;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .table-title {
+            color: #1a73e8;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .sql-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            font-size: 0.85rem;
+            min-width: auto;
+        }
+        
+        /* Table responsive fixes for mobile */
+        .sql-table th,
+        .sql-table td {
+            padding: 0.6rem;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        
+        /* Make tables more responsive */
+        @media (max-width: 767px) {
+            .sql-table {
+                display: block;
+                overflow-x: auto;
+                -webkit-overflow-scrolling: touch;
+                white-space: nowrap;
+            }
+            
+            .sql-table thead {
+                display: table-header-group;
+            }
+            
+            .sql-table tbody {
+                display: table-row-group;
+            }
+            
+            .sql-table th,
+            .sql-table td {
+                min-width: 120px;
+                max-width: 200px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+            
+            /* Reduce padding on small screens */
+            .sql-table th,
+            .sql-table td {
+                padding: 0.4rem;
+            }
+        }
+        
+        .sql-table th {
+            background: #1a73e8;
+            color: white;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .sql-table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .query-box {
+            background: #f8f9fa;
+            border-left: 4px solid #1a73e8;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 8px 8px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            line-height: 1.4;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .sql-keyword {
+            color: #d63384;
+            font-weight: bold;
+        }
+        
+        .sql-function {
+            color: #0d6efd;
+        }
+        
+        .sql-string {
+            color: #198754;
+        }
+        
+     .result-table {
+            background: #e8f5e8;
+            border: 1px solid #c3e6c3;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            overflow-x: auto;
+            width: 100%;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .result-title {
+            color: #198754;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        } 
+        
+        .footer {
+            text-align: center;
+            padding: 1.5rem;
+            background: #1a73e8;
+            color: white;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+        
+        .cheat-sheet {
+            background: #fff8e1;
+            border: 1px solid #ffd54f;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem 0;
+            width: 100%;
+        }
+        
+        .cheat-sheet h4 {
+            color: #ff9800;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .cheat-sheet ul {
+            padding-left: 1.2rem;
+        }
+        
+        .cheat-sheet li {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e0e0e0;
+            width: 100%;
+        }
+        
+        .nav-btn {
+            background: #1a73e8;
+            color: white;
+            border: none;
+            padding: 0.7rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .nav-btn:hover {
+            background: #0d47a1;
+        }
+        
+        .nav-btn i {
+            margin: 0 5px;
+        }
+        
+        .topic-icons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 1rem;
+            width: 100%;
+        }
+        
+        .topic-icon {
+            background: #e8f0fe;
+            border: 2px solid #1a73e8;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .topic-icon:hover {
+            background: #1a73e8;
+            color: white;
+        }
+        
+        /* Cheat Sheet Modal Styles */
+        .cheat-sheet-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 1100;
+            overflow-y: auto;
+            padding: 1rem;
+        }
+        
+        .cheat-sheet-modal.active {
+            display: block;
+        }
+        
+        .cheat-sheet-content {
+            background: white;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1.5rem;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        
+        .cheat-sheet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #ffd54f;
+        }
+        
+        .cheat-sheet-header h3 {
+            color: #ff9800;
+            font-size: 1.3rem;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #666;
+            cursor: pointer;
+            padding: 0.2rem 0.5rem;
+        }
+        
+        .cheat-sheet-item {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .cheat-sheet-item-title {
+            color: #1a73e8;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+        }
+        
+        .cheat-sheet-syntax {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            line-height: 1.4;
+        }
+        
+        .cheat-sheet-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        
+        .cheat-sheet-use {
+            background: #e8f0fe;
+            border-left: 3px solid #1a73e8;
+            padding: 0.8rem;
+            margin-top: 0.5rem;
+            border-radius: 0 5px 5px 0;
+            font-size: 0.9rem;
+        }
+        
+        .open-cheat-sheet-btn {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 0.7rem 1.2rem;
+            border-radius: 5px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            width: 100%;
+            justify-content: center;
+        }
+        
+        .open-cheat-sheet-btn i {
+            margin-right: 8px;
+        }
+        
+        .open-cheat-sheet-btn:hover {
+            background: #f57c00;
+        }
+        
+        /* Scrollbar Styling */
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .sidebar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #1a73e8;
+            border-radius: 10px;
+        }
+        
+        .sidebar::-webkit-scrollbar-thumb:hover {
+            background: #0d47a1;
+        }
+        
+        .progress-bar {
+            height: 3px;
+            background: #1a73e8;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 101;
+            transition: width 0.3s ease;
+        }
+        
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1a73e8;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            z-index: 99;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .back-to-top.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .back-to-top:hover {
+            background: #0d47a1;
+            transform: translateY(-3px);
+        }
+        
+        .topic-count {
+            background: #1a73e8;
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            margin-left: auto;
+        }
+        
+        .search-box {
+            margin-bottom: 1rem;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 0.7rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 5px;
+            font-size: 0.9rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: #1a73e8;
+        }
+        
+        /* Fix for mobile content width */
+        @media (max-width: 767px) {
+            .container {
+                width: 100%;
+                max-width: 100%;
+                padding: 0 0.5rem;
+                margin: 0.5rem auto;
+            }
+            
+            .content {
+                padding: 1rem;
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
+            }
+            
+            .topic-header h2 {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1rem;
+            }
+            
+            /* Fix table width issues on mobile */
+            .sample-table,
+            .result-table {
+                padding: 0.5rem;
+                margin-left: -0.5rem;
+                margin-right: -0.5rem;
+                border-radius: 0;
+                width: calc(100% + 1rem);
+            }
+            
+            .query-box {
+                padding: 0.8rem;
+                font-size: 0.8rem;
+                width: 100%;
+            }
+            
+            .nav-btn {
+                padding: 0.6rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .topic-icon {
+                width: 32px;
+                height: 32px;
+                font-size: 0.8rem;
+            }
+            
+            /* Better table handling for mobile */
+            .sql-table {
+                font-size: 0.75rem;
+            }
+            
+            .sql-table th,
+            .sql-table td {
+                padding: 0.3rem;
+                font-size: 0.75rem;
+            }
+        }
+        
+        /* Tablet and Desktop */
+        @media (min-width: 768px) {
+            .header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .header p {
+                font-size: 1rem;
+            }
+            
+            .mobile-menu-btn {
+                display: none;
+            }
+            
+            .container {
+                grid-template-columns: 250px 1fr;
+                gap: 1.5rem;
+                max-width: 1200px;
+                margin: 2rem auto;
+                padding: 0 1.5rem;
+            }
+            
+            .sidebar {
+                position: sticky;
+                top: 100px;
+                left: 0;
+                width: 100%;
+                height: fit-content;
+                max-height: calc(100vh - 140px);
+                border-radius: 10px;
+                max-width: none;
+            }
+            
+            .content {
+                padding: 2rem;
+                border-radius: 10px;
+                box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .topic-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+            
+            .sql-table {
+                font-size: 0.95rem;
+                min-width: 600px;
+            }
+            
+            .sql-table th,
+            .sql-table td {
+                padding: 0.8rem;
+            }
+            
+            .query-box {
+                font-size: 0.95rem;
+                padding: 1.5rem;
+            }
+            
+            .topic-list li {
+                font-size: 1rem;
+            }
+            
+            .nav-btn {
+                padding: 0.8rem 1.5rem;
+                font-size: 1rem;
+            }
+            
+            .cheat-sheet-content {
+                padding: 2rem;
+            }
+            
+            .open-cheat-sheet-btn {
+                width: auto;
+                margin: 1rem 0;
+            }
+        }
+        
+        @media (min-width: 1024px) {
+            .container {
+                grid-template-columns: 280px 1fr;
+            }
+        }
+        
+        /* Small Mobile */
+        @media (max-width: 360px) {
+            .header h1 {
+                font-size: 1.3rem;
+            }
+            
+            .header p {
+                font-size: 0.8rem;
+            }
+            
+            .content {
+                padding: 0.8rem;
+            }
+            
+            .topic-header h2 {
+                font-size: 1.1rem;
+            }
+            
+            .sql-table {
+                font-size: 0.7rem;
+            }
+            
+            .sql-table th,
+            .sql-table td {
+                padding: 0.2rem;
+                font-size: 0.7rem;
+            }
+            
+            .query-box {
+                font-size: 0.75rem;
+                padding: 0.6rem;
+            }
+            
+            .nav-btn {
+                padding: 0.5rem 0.6rem;
+                font-size: 0.75rem;
+            }
+            
+            .topic-icon {
+                width: 28px;
+                height: 28px;
+                font-size: 0.75rem;
+            }
+        }
+        
+        /* Ensure all content fits within mobile viewport */
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* Prevent horizontal scrolling on mobile */
+        @media (max-width: 767px) {
+            body {
+                overflow-x: hidden;
+                width: 100%;
+            }
+            
+            .container {
+                overflow-x: hidden;
+            }
+            
+            .content > * {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <div class="header">
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <h1><i class="fas fa-database"></i> Complete SQL Learning Guide</h1>
+        <p>Learn every SQL topic with examples, functions, and result tables</p>
+    </div>
+    
+    <div class="overlay" id="overlay"></div>
+    
+    <div class="container">
+        <div class="sidebar" id="sidebar">
+            <div class="search-box">
+                <input type="text" class="search-input" id="searchInput" placeholder="Search topics...">
+            </div>
+            <h3 style="color: #1a73e8; margin-bottom: 1rem; font-size: 1.1rem;">SQL Topics</h3>
+            <ul class="topic-list" id="topicList">
+                <!-- Topics will be populated by JavaScript -->
+            </ul>
+        </div>
+        
+        <div class="content" id="content">
+            <div class="topic-header">
+                <h2><i class="fas fa-database"></i> Welcome to SQL Learning Guide</h2>
+                <p class="topic-description">Select a topic from the sidebar to start learning. This guide covers everything from basic SQL to advanced topics.</p>
+            </div>
+            
+            <div class="section">
+                <h3 class="section-title">Quick Navigation</h3>
+                <div class="topic-icons" id="topicIcons">
+                    <!-- Quick icons will be populated by JavaScript -->
+                </div>
+                
+                <div class="cheat-sheet">
+                    <h4>SQL Quick Reference</h4>
+                    <ul>
+                        <li><strong>SELECT</strong> - Retrieve data from database</li>
+                        <li><strong>WHERE</strong> - Filter records</li>
+                        <li><strong>JOIN</strong> - Combine tables</li>
+                        <li><strong>GROUP BY</strong> - Group rows</li>
+                        <li><strong>ORDER BY</strong> - Sort results</li>
+                        <li><strong>INSERT/UPDATE/DELETE</strong> - Modify data</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Cheat Sheet Modal -->
+    <div class="cheat-sheet-modal" id="cheatSheetModal">
+        <div class="cheat-sheet-content">
+            <div class="cheat-sheet-header">
+                <h3><i class="fas fa-broom"></i> Data Cleaning Cheat Sheet</h3>
+                <button class="close-btn" id="closeCheatSheet">&times;</button>
+            </div>
+            
+            <div id="cheatSheetItems">
+                <!-- Cheat sheet items will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <div class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+    
+    <div class="footer">
+        <p>Complete SQL Guide - All Topics & Functions Covered</p>
+        <p>Master SQL from Basics to Advanced</p>
+    </div>
+
+    <script>
+        // (All JavaScript code remains exactly the same as before)
+        // Complete SQL Topics Database
+        const sqlTopics = [
+            {
+                id: 1,
+                title: "SQL Basics & Introduction",
+                icon: "fas fa-database",
+                description: "Introduction to SQL, what it is, and why it's important for database management.",
+                functionsCount: 3,
+                
+                sampleTable: {
+                    title: "Students Table (Sample Data)",
+                    headers: ["student_id", "name", "age", "course", "grade", "enrollment_date"],
+                    data: [
+                        [101, "John Smith", 20, "Computer Science", "A", "2023-01-15"],
+                        [102, "Emily Davis", 21, "Mathematics", "B", "2023-02-10"],
+                        [103, "Michael Brown", 22, "Physics", "A", "2023-01-20"],
+                        [104, "Sarah Wilson", 20, "Biology", "C", "2023-03-05"],
+                        [105, "David Lee", 21, "Chemistry", "B", "2023-02-25"]
+                    ]
+                },
+                
+                functions: [
+                    {
+                        name: "SELECT Statement",
+                        description: "Retrieves data from a database table",
+                        query: "SELECT name, course FROM students WHERE age > 20;",
+                        result: {
+                            headers: ["name", "course"],
+                            data: [
+                                ["Emily Davis", "Mathematics"],
+                                ["Michael Brown", "Physics"],
+                                ["David Lee", "Chemistry"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "SELECT * (All Columns)",
+                        description: "Selects all columns from a table",
+                        query: "SELECT * FROM students WHERE course = 'Computer Science';",
+                        result: {
+                            headers: ["student_id", "name", "age", "course", "grade", "enrollment_date"],
+                            data: [
+                                [101, "John Smith", 20, "Computer Science", "A", "2023-01-15"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "SELECT DISTINCT",
+                        description: "Returns only distinct (different) values",
+                        query: "SELECT DISTINCT course FROM students;",
+                        result: {
+                            headers: ["course"],
+                            data: [
+                                ["Computer Science"],
+                                ["Mathematics"],
+                                ["Physics"],
+                                ["Biology"],
+                                ["Chemistry"]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 2,
+                title: "WHERE Clause & Operators",
+                icon: "fas fa-filter",
+                description: "Filter records using WHERE clause with comparison and logical operators.",
+                functionsCount: 8,
+                
+                sampleTable: {
+                    title: "Employees Table (Sample Data)",
+                    headers: ["emp_id", "name", "department", "salary", "hire_date", "city"],
+                    data: [
+                        [1, "Robert Johnson", "Sales", 55000, "2020-05-15", "New York"],
+                        [2, "Maria Garcia", "Marketing", 60000, "2019-08-22", "Los Angeles"],
+                        [3, "David Lee", "IT", 75000, "2021-01-10", "Chicago"],
+                        [4, "Anna Müller", "HR", 50000, "2022-03-18", "Miami"],
+                        [5, "Chen Wei", "Sales", 52000, "2020-11-05", "New York"],
+                        [6, "James Wilson", "IT", 80000, "2018-07-30", "Chicago"]
+                    ]
+                },
+                
+                functions: [
+                    {
+                        name: "WHERE with = operator",
+                        description: "Filter records where column equals a value",
+                        query: "SELECT name, department FROM employees WHERE department = 'Sales';",
+                        result: {
+                            headers: ["name", "department"],
+                            data: [
+                                ["Robert Johnson", "Sales"],
+                                ["Chen Wei", "Sales"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "WHERE with > operator",
+                        description: "Filter records where column is greater than value",
+                        query: "SELECT name, salary FROM employees WHERE salary > 60000;",
+                        result: {
+                            headers: ["name", "salary"],
+                            data: [
+                                ["David Lee", 75000],
+                                ["James Wilson", 80000]
+                            ]
+                        }
+                    },
+                    {
+                        name: "WHERE with AND operator",
+                        description: "Filter records satisfying multiple conditions",
+                        query: "SELECT * FROM employees WHERE department = 'IT' AND salary > 70000;",
+                        result: {
+                            headers: ["emp_id", "name", "department", "salary", "hire_date", "city"],
+                            data: [
+                                [6, "James Wilson", "IT", 80000, "2018-07-30", "Chicago"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "WHERE with OR operator",
+                        description: "Filter records satisfying at least one condition",
+                        query: "SELECT name, department FROM employees WHERE department = 'Sales' OR department = 'Marketing';",
+                        result: {
+                            headers: ["name", "department"],
+                            data: [
+                                ["Robert Johnson", "Sales"],
+                                ["Maria Garcia", "Marketing"],
+                                ["Chen Wei", "Sales"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "WHERE with BETWEEN",
+                        description: "Filter records within a range",
+                        query: "SELECT name, salary FROM employees WHERE salary BETWEEN 50000 AND 60000;",
+                        result: {
+                            headers: ["name", "salary"],
+                            data: [
+                                ["Robert Johnson", 55000],
+                                ["Maria Garcia", 60000],
+                                ["Anna Müller", 50000],
+                                ["Chen Wei", 52000]
+                            ]
+                        }
+                    },
+                    {
+                        name: "WHERE with IN",
+                        description: "Filter records matching list of values",
+                        query: "SELECT name, city FROM employees WHERE city IN ('New York', 'Chicago');",
+                        result: {
+                            headers: ["name", "city"],
+                            data: [
+                                ["Robert Johnson", "New York"],
+                                ["David Lee", "Chicago"],
+                                ["Chen Wei", "New York"],
+                                ["James Wilson", "Chicago"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "WHERE with LIKE",
+                        description: "Filter records using pattern matching",
+                        query: "SELECT name FROM employees WHERE name LIKE 'J%';",
+                        result: {
+                            headers: ["name"],
+                            data: [
+                                ["James Wilson"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "WHERE with NOT",
+                        description: "Filter records that do not satisfy condition",
+                        query: "SELECT name, department FROM employees WHERE NOT department = 'HR';",
+                        result: {
+                            headers: ["name", "department"],
+                            data: [
+                                ["Robert Johnson", "Sales"],
+                                ["Maria Garcia", "Marketing"],
+                                ["David Lee", "IT"],
+                                ["Chen Wei", "Sales"],
+                                ["James Wilson", "IT"]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 3,
+                title: "ORDER BY Clause",
+                icon: "fas fa-sort",
+                description: "Sort the result set in ascending or descending order.",
+                functionsCount: 4,
+                
+                sampleTable: {
+                    title: "Products Table (Sample Data)",
+                    headers: ["product_id", "product_name", "category", "price", "stock", "rating"],
+                    data: [
+                        [1, "Laptop Pro", "Electronics", 999.99, 50, 4.5],
+                        [2, "Wireless Mouse", "Electronics", 25.50, 200, 4.2],
+                        [3, "Office Chair", "Furniture", 150.00, 75, 4.0],
+                        [4, "Desk Lamp", "Home", 45.99, 120, 3.8],
+                        [5, "Notebook", "Stationery", 5.99, 500, 4.1],
+                        [6, "Monitor 24\"", "Electronics", 300.00, 100, 4.3]
+                    ]
+                },
+                
+                functions: [
+                    {
+                        name: "ORDER BY ASC (Default)",
+                        description: "Sort in ascending order",
+                        query: "SELECT product_name, price FROM products ORDER BY price;",
+                        result: {
+                            headers: ["product_name", "price"],
+                            data: [
+                                ["Notebook", 5.99],
+                                ["Wireless Mouse", 25.50],
+                                ["Desk Lamp", 45.99],
+                                ["Office Chair", 150.00],
+                                ["Monitor 24\"", 300.00],
+                                ["Laptop Pro", 999.99]
+                            ]
+                        }
+                    },
+                    {
+                        name: "ORDER BY DESC",
+                        description: "Sort in descending order",
+                        query: "SELECT product_name, rating FROM products ORDER BY rating DESC;",
+                        result: {
+                            headers: ["product_name", "rating"],
+                            data: [
+                                ["Laptop Pro", 4.5],
+                                ["Monitor 24\"", 4.3],
+                                ["Wireless Mouse", 4.2],
+                                ["Notebook", 4.1],
+                                ["Office Chair", 4.0],
+                                ["Desk Lamp", 3.8]
+                            ]
+                        }
+                    },
+                    {
+                        name: "ORDER BY Multiple Columns",
+                        description: "Sort by multiple columns",
+                        query: "SELECT product_name, category, price FROM products ORDER BY category, price DESC;",
+                        result: {
+                            headers: ["product_name", "category", "price"],
+                            data: [
+                                ["Laptop Pro", "Electronics", 999.99],
+                                ["Monitor 24\"", "Electronics", 300.00],
+                                ["Wireless Mouse", "Electronics", 25.50],
+                                ["Office Chair", "Furniture", 150.00],
+                                ["Desk Lamp", "Home", 45.99],
+                                ["Notebook", "Stationery", 5.99]
+                            ]
+                        }
+                    },
+                    {
+                        name: "ORDER BY with WHERE",
+                        description: "Filter and sort results",
+                        query: "SELECT product_name, price FROM products WHERE category = 'Electronics' ORDER BY price DESC;",
+                        result: {
+                            headers: ["product_name", "price"],
+                            data: [
+                                ["Laptop Pro", 999.99],
+                                ["Monitor 24\"", 300.00],
+                                ["Wireless Mouse", 25.50]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 4,
+                title: "INSERT Statement",
+                icon: "fas fa-plus-circle",
+                description: "Insert new records into a database table.",
+                functionsCount: 3,
+                
+                sampleTable: {
+                    title: "Customers Table (Before Insert)",
+                    headers: ["customer_id", "name", "email", "phone", "city", "join_date"],
+                    data: [
+                        [1, "Alice Brown", "alice@email.com", "1234567890", "Boston", "2023-01-10"],
+                        [2, "Bob Wilson", "bob@email.com", "2345678901", "Seattle", "2023-02-15"]
+                    ]
+                },
+                
+                functions: [
+                    {
+                        name: "INSERT Single Row",
+                        description: "Insert one row into table",
+                        query: "INSERT INTO customers (customer_id, name, email, phone, city, join_date) VALUES (3, 'Charlie Davis', 'charlie@email.com', '3456789012', 'Denver', '2023-03-20');",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "1 row inserted into customers table"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "INSERT Multiple Rows",
+                        description: "Insert multiple rows in one query",
+                        query: "INSERT INTO customers (customer_id, name, email, city) VALUES (4, 'Diana Evans', 'diana@email.com', 'Miami'), (5, 'Edward King', 'edward@email.com', 'Atlanta');",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "2 rows inserted into customers table"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "INSERT with SELECT",
+                        description: "Insert data from another table",
+                        query: "INSERT INTO premium_customers SELECT * FROM customers WHERE join_date > '2023-02-01';",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "Rows copied from customers to premium_customers"]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 5,
+                title: "UPDATE Statement",
+                icon: "fas fa-edit",
+                description: "Modify existing records in a database table.",
+                functionsCount: 3,
+                
+                sampleTable: {
+                    title: "Orders Table (Before Update)",
+                    headers: ["order_id", "customer_id", "product", "quantity", "price", "status"],
+                    data: [
+                        [1001, 201, "Laptop", 1, 999.99, "Processing"],
+                        [1002, 202, "Mouse", 2, 25.50, "Shipped"],
+                        [1003, 201, "Monitor", 1, 300.00, "Delivered"],
+                        [1004, 203, "Keyboard", 1, 45.99, "Processing"]
+                    ]
+                },
+                
+                functions: [
+                    {
+                        name: "UPDATE Single Column",
+                        description: "Update one column for specific records",
+                        query: "UPDATE orders SET status = 'Shipped' WHERE order_id = 1001;",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "1 row updated in orders table"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "UPDATE Multiple Columns",
+                        description: "Update multiple columns at once",
+                        query: "UPDATE orders SET status = 'Delivered', price = price * 0.9 WHERE customer_id = 201;",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "2 rows updated in orders table"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "UPDATE All Rows",
+                        description: "Update all records in table",
+                        query: "UPDATE orders SET status = 'Completed' WHERE status = 'Delivered';",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "1 row updated in orders table"]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 6,
+                title: "DELETE Statement",
+                icon: "fas fa-trash-alt",
+                description: "Delete existing records from a database table.",
+                functionsCount: 3,
+                
+                sampleTable: {
+                    title: "Users Table (Before Delete)",
+                    headers: ["user_id", "username", "email", "last_login", "active"],
+                    data: [
+                        [1, "john_doe", "john@example.com", "2023-10-15", true],
+                        [2, "jane_smith", "jane@example.com", "2023-09-20", true],
+                        [3, "bob_wilson", "bob@example.com", "2022-12-10", false],
+                        [4, "alice_brown", "alice@example.com", "2023-10-01", true],
+                        [5, "charlie_lee", "charlie@example.com", "2021-08-05", false]
+                    ]
+                },
+                
+                functions: [
+                    {
+                        name: "DELETE Specific Row",
+                        description: "Delete row based on condition",
+                        query: "DELETE FROM users WHERE user_id = 3;",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "1 row deleted from users table"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "DELETE Multiple Rows",
+                        description: "Delete rows matching condition",
+                        query: "DELETE FROM users WHERE active = false;",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "2 rows deleted from users table"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "DELETE All Rows",
+                        description: "Delete all records from table",
+                        query: "DELETE FROM users;",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "All rows deleted from users table"]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 7,
+                title: "Aggregate Functions",
+                icon: "fas fa-calculator",
+                description: "Perform calculations on multiple rows and return single value.",
+                functionsCount: 7,
+                
+                sampleTable: {
+                    title: "Sales Table (Sample Data)",
+                    headers: ["sale_id", "product", "quantity", "price", "sale_date", "region"],
+                    data: [
+                        [1, "Laptop", 5, 999.99, "2023-10-01", "North"],
+                        [2, "Mouse", 10, 25.50, "2023-10-02", "South"],
+                        [3, "Keyboard", 8, 45.99, "2023-10-03", "North"],
+                        [4, "Monitor", 3, 300.00, "2023-10-04", "East"],
+                        [5, "Laptop", 2, 999.99, "2023-10-05", "West"],
+                        [6, "Mouse", 15, 25.50, "2023-10-06", "South"]
+                    ]
+                },
+                
+                functions: [
+                    {
+                        name: "COUNT()",
+                        description: "Count number of rows",
+                        query: "SELECT COUNT(*) AS total_sales FROM sales;",
+                        result: {
+                            headers: ["total_sales"],
+                            data: [
+                                [6]
+                            ]
+                        }
+                    },
+                    {
+                        name: "SUM()",
+                        description: "Calculate sum of values",
+                        query: "SELECT SUM(quantity * price) AS total_revenue FROM sales;",
+                        result: {
+                            headers: ["total_revenue"],
+                            data: [
+                                [12916.35]
+                            ]
+                        }
+                    },
+                    {
+                        name: "AVG()",
+                        description: "Calculate average value",
+                        query: "SELECT AVG(price) AS average_price FROM sales;",
+                        result: {
+                            headers: ["average_price"],
+                            data: [
+                                [372.83]
+                            ]
+                        }
+                    },
+                    {
+                        name: "MIN()",
+                        description: "Find minimum value",
+                        query: "SELECT MIN(price) AS cheapest_product FROM sales;",
+                        result: {
+                            headers: ["cheapest_product"],
+                            data: [
+                                [25.50]
+                            ]
+                        }
+                    },
+                    {
+                        name: "MAX()",
+                        description: "Find maximum value",
+                        query: "SELECT MAX(price) AS most_expensive FROM sales;",
+                        result: {
+                            headers: ["most_expensive"],
+                            data: [
+                                [999.99]
+                            ]
+                        }
+                    },
+                    {
+                        name: "GROUP BY with COUNT",
+                        description: "Count rows per group",
+                        query: "SELECT region, COUNT(*) AS sales_count FROM sales GROUP BY region;",
+                        result: {
+                            headers: ["region", "sales_count"],
+                            data: [
+                                ["North", 2],
+                                ["South", 2],
+                                ["East", 1],
+                                ["West", 1]
+                            ]
+                        }
+                    },
+                    {
+                        name: "GROUP BY with SUM",
+                        description: "Sum values per group",
+                        query: "SELECT product, SUM(quantity) AS total_quantity FROM sales GROUP BY product;",
+                        result: {
+                            headers: ["product", "total_quantity"],
+                            data: [
+                                ["Laptop", 7],
+                                ["Mouse", 25],
+                                ["Keyboard", 8],
+                                ["Monitor", 3]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 8,
+                title: "JOIN Operations",
+                icon: "fas fa-link",
+                description: "Combine rows from two or more tables based on related columns.",
+                functionsCount: 4,
+                
+                sampleTables: [
+                    {
+                        title: "Employees Table",
+                        headers: ["emp_id", "name", "department_id", "salary"],
+                        data: [
+                            [101, "John Smith", 1, 55000],
+                            [102, "Jane Doe", 2, 60000],
+                            [103, "Robert Brown", 1, 52000],
+                            [104, "Emily Davis", 3, 65000],
+                            [105, "Michael Lee", 2, 58000]
+                        ]
+                    },
+                    {
+                        title: "Departments Table",
+                        headers: ["dept_id", "dept_name", "location"],
+                        data: [
+                            [1, "Sales", "Floor 1"],
+                            [2, "Marketing", "Floor 2"],
+                            [3, "IT", "Floor 3"],
+                            [4, "HR", "Floor 4"]
+                        ]
+                    }
+                ],
+                
+                functions: [
+                    {
+                        name: "INNER JOIN",
+                        description: "Returns matching rows from both tables",
+                        query: "SELECT e.name, d.dept_name, e.salary FROM employees e INNER JOIN departments d ON e.department_id = d.dept_id;",
+                        result: {
+                            headers: ["name", "dept_name", "salary"],
+                            data: [
+                                ["John Smith", "Sales", 55000],
+                                ["Jane Doe", "Marketing", 60000],
+                                ["Robert Brown", "Sales", 52000],
+                                ["Emily Davis", "IT", 65000],
+                                ["Michael Lee", "Marketing", 58000]
+                            ]
+                        }
+                    },
+                    {
+                        name: "LEFT JOIN",
+                        description: "All rows from left table, matching from right",
+                        query: "SELECT d.dept_name, e.name FROM departments d LEFT JOIN employees e ON d.dept_id = e.department_id;",
+                        result: {
+                            headers: ["dept_name", "name"],
+                            data: [
+                                ["Sales", "John Smith"],
+                                ["Sales", "Robert Brown"],
+                                ["Marketing", "Jane Doe"],
+                                ["Marketing", "Michael Lee"],
+                                ["IT", "Emily Davis"],
+                                ["HR", null]
+                            ]
+                        }
+                    },
+                    {
+                        name: "RIGHT JOIN",
+                        description: "All rows from right table, matching from left",
+                        query: "SELECT e.name, d.dept_name FROM employees e RIGHT JOIN departments d ON e.department_id = d.dept_id;",
+                        result: {
+                            headers: ["name", "dept_name"],
+                            data: [
+                                ["John Smith", "Sales"],
+                                ["Robert Brown", "Sales"],
+                                ["Jane Doe", "Marketing"],
+                                ["Michael Lee", "Marketing"],
+                                ["Emily Davis", "IT"],
+                                [null, "HR"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "Multiple Table JOIN",
+                        description: "Join three or more tables",
+                        query: "SELECT e.name, d.dept_name, p.project_name FROM employees e JOIN departments d ON e.department_id = d.dept_id JOIN projects p ON e.emp_id = p.leader_id;",
+                        result: {
+                            headers: ["name", "dept_name", "project_name"],
+                            data: [
+                                ["John Smith", "Sales", "Project Alpha"],
+                                ["Emily Davis", "IT", "Project Beta"]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 9,
+                title: "String Functions",
+                icon: "fas fa-font",
+                description: "Functions to manipulate and work with text data.",
+                functionsCount: 7,
+                
+                sampleTable: {
+                    title: "Customers Table",
+                    headers: ["customer_id", "first_name", "last_name", "email", "phone"],
+                    data: [
+                        [1, "JOHN", "DOE", "JOHN.DOE@EMAIL.COM", "123-456-7890"],
+                        [2, "jane", "smith", "jane.smith@email.com", "234-567-8901"],
+                        [3, "Robert", "Johnson", "robert.j@email.com", "345-678-9012"],
+                        [4, "ALICE", "WILLIAMS", "alice.w@email.com", "456-789-0123"]
+                    ]
+                },
+                
+                functions: [
+                    {
+                        name: "UPPER()",
+                        description: "Convert string to uppercase",
+                        query: "SELECT UPPER(first_name) AS first_name_upper FROM customers;",
+                        result: {
+                            headers: ["first_name_upper"],
+                            data: [
+                                ["JOHN"],
+                                ["JANE"],
+                                ["ROBERT"],
+                                ["ALICE"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "LOWER()",
+                        description: "Convert string to lowercase",
+                        query: "SELECT LOWER(email) AS email_lower FROM customers;",
+                        result: {
+                            headers: ["email_lower"],
+                            data: [
+                                ["john.doe@email.com"],
+                                ["jane.smith@email.com"],
+                                ["robert.j@email.com"],
+                                ["alice.w@email.com"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "CONCAT()",
+                        description: "Concatenate strings together",
+                        query: "SELECT CONCAT(first_name, ' ', last_name) AS full_name FROM customers;",
+                        result: {
+                            headers: ["full_name"],
+                            data: [
+                                ["JOHN DOE"],
+                                ["jane smith"],
+                                ["Robert Johnson"],
+                                ["ALICE WILLIAMS"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "LENGTH()",
+                        description: "Get length of string",
+                        query: "SELECT first_name, LENGTH(first_name) AS name_length FROM customers;",
+                        result: {
+                            headers: ["first_name", "name_length"],
+                            data: [
+                                ["JOHN", 4],
+                                ["jane", 4],
+                                ["Robert", 6],
+                                ["ALICE", 5]
+                            ]
+                        }
+                    },
+                    {
+                        name: "SUBSTRING()",
+                        description: "Extract part of string",
+                        query: "SELECT email, SUBSTRING(email, 1, 5) AS email_prefix FROM customers;",
+                        result: {
+                            headers: ["email", "email_prefix"],
+                            data: [
+                                ["JOHN.DOE@EMAIL.COM", "JOHN."],
+                                ["jane.smith@email.com", "jane."],
+                                ["robert.j@email.com", "rober"],
+                                ["alice.w@email.com", "alice"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "TRIM()",
+                        description: "Remove leading/trailing spaces",
+                        query: "SELECT TRIM('   Hello World   ') AS trimmed_text;",
+                        result: {
+                            headers: ["trimmed_text"],
+                            data: [
+                                ["Hello World"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "REPLACE()",
+                        description: "Replace text within string",
+                        query: "SELECT REPLACE(phone, '-', '') AS phone_no_dash FROM customers;",
+                        result: {
+                            headers: ["phone_no_dash"],
+                            data: [
+                                ["1234567890"],
+                                ["2345678901"],
+                                ["3456789012"],
+                                ["4567890123"]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 10,
+                title: "Date Functions",
+                icon: "fas fa-calendar-alt",
+                description: "Functions to work with date and time values.",
+                functionsCount: 7,
+                
+                sampleTable: {
+                    title: "Orders Table",
+                    headers: ["order_id", "customer_name", "order_date", "delivery_date", "amount"],
+                    data: [
+                        [1001, "John Doe", "2023-10-01", "2023-10-05", 150.00],
+                        [1002, "Jane Smith", "2023-10-03", "2023-10-08", 200.00],
+                        [1003, "Bob Wilson", "2023-09-15", "2023-09-20", 75.00],
+                        [1004, "Alice Brown", "2023-10-10", "2023-10-15", 300.00]
+                    ]
+                },
+                
+                functions: [
+                    {
+                        name: "NOW()",
+                        description: "Get current date and time",
+                        query: "SELECT NOW() AS current_datetime;",
+                        result: {
+                            headers: ["current_datetime"],
+                            data: [
+                                ["2023-10-20 14:30:00"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "CURDATE()",
+                        description: "Get current date",
+                        query: "SELECT CURDATE() AS today;",
+                        result: {
+                            headers: ["today"],
+                            data: [
+                                ["2023-10-20"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "CURTIME()",
+                        description: "Get current time",
+                        query: "SELECT CURTIME() AS current_time;",
+                        result: {
+                            headers: ["current_time"],
+                            data: [
+                                ["14:30:00"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "DATE()",
+                        description: "Extract date part",
+                        query: "SELECT order_date, DATE(order_date) AS order_date_only FROM orders;",
+                        result: {
+                            headers: ["order_date", "order_date_only"],
+                            data: [
+                                ["2023-10-01", "2023-10-01"],
+                                ["2023-10-03", "2023-10-03"],
+                                ["2023-09-15", "2023-09-15"],
+                                ["2023-10-10", "2023-10-10"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "DATEDIFF()",
+                        description: "Difference between two dates",
+                        query: "SELECT order_id, DATEDIFF(delivery_date, order_date) AS delivery_days FROM orders;",
+                        result: {
+                            headers: ["order_id", "delivery_days"],
+                            data: [
+                                [1001, 4],
+                                [1002, 5],
+                                [1003, 5],
+                                [1004, 5]
+                            ]
+                        }
+                    },
+                    {
+                        name: "DATE_ADD()",
+                        description: "Add interval to date",
+                        query: "SELECT order_date, DATE_ADD(order_date, INTERVAL 7 DAY) AS expected_delivery FROM orders;",
+                        result: {
+                            headers: ["order_date", "expected_delivery"],
+                            data: [
+                                ["2023-10-01", "2023-10-08"],
+                                ["2023-10-03", "2023-10-10"],
+                                ["2023-09-15", "2023-09-22"],
+                                ["2023-10-10", "2023-10-17"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "DATE_FORMAT()",
+                        description: "Format date as specified",
+                        query: "SELECT order_date, DATE_FORMAT(order_date, '%W, %M %d, %Y') AS formatted_date FROM orders;",
+                        result: {
+                            headers: ["order_date", "formatted_date"],
+                            data: [
+                                ["2023-10-01", "Sunday, October 01, 2023"],
+                                ["2023-10-03", "Tuesday, October 03, 2023"],
+                                ["2023-09-15", "Friday, September 15, 2023"],
+                                ["2023-10-10", "Tuesday, October 10, 2023"]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 11,
+                title: "CREATE TABLE & Data Types",
+                icon: "fas fa-table",
+                description: "Create tables with different data types and constraints.",
+                functionsCount: 5,
+                
+                sampleTable: null,
+                
+                functions: [
+                    {
+                        name: "CREATE TABLE with Data Types",
+                        description: "Create table with various data types",
+                        query: `CREATE TABLE products (
+    product_id INT PRIMARY KEY,
+    product_name VARCHAR(100) NOT NULL,
+    description TEXT,
+    price DECIMAL(10,2),
+    stock_quantity INT DEFAULT 0,
+    is_available BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    category VARCHAR(50)
+);`,
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "Table 'products' created successfully"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "CREATE TABLE with Constraints",
+                        description: "Create table with constraints",
+                        query: `CREATE TABLE employees (
+    emp_id INT PRIMARY KEY AUTO_INCREMENT,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    age INT CHECK (age >= 18),
+    department_id INT,
+    hire_date DATE NOT NULL,
+    FOREIGN KEY (department_id) REFERENCES departments(dept_id)
+);`,
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "Table 'employees' created successfully"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "ALTER TABLE ADD Column",
+                        description: "Add new column to existing table",
+                        query: "ALTER TABLE products ADD COLUMN manufacturer VARCHAR(100);",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "Column 'manufacturer' added to products table"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "ALTER TABLE MODIFY Column",
+                        description: "Modify existing column",
+                        query: "ALTER TABLE products MODIFY COLUMN price DECIMAL(12,2);",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "Column 'price' modified in products table"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "DROP TABLE",
+                        description: "Delete table from database",
+                        query: "DROP TABLE temp_table;",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "Table 'temp_table' deleted successfully"]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 12,
+                title: "Views & Indexes",
+                icon: "fas fa-eye",
+                description: "Create views for virtual tables and indexes for performance.",
+                functionsCount: 5,
+                
+                sampleTable: {
+                    title: "Sales_Records Table",
+                    headers: ["sale_id", "product_id", "quantity", "price", "sale_date", "employee_id"],
+                    data: [
+                        [1, 101, 5, 999.99, "2023-10-01", 201],
+                        [2, 102, 10, 25.50, "2023-10-02", 202],
+                        [3, 101, 3, 999.99, "2023-10-03", 201]
+                    ]
+                },
+                
+                functions: [
+                    {
+                        name: "CREATE VIEW",
+                        description: "Create virtual table from query",
+                        query: "CREATE VIEW high_value_sales AS SELECT * FROM sales_records WHERE price > 100;",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "View 'high_value_sales' created successfully"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "SELECT from VIEW",
+                        description: "Query data from view",
+                        query: "SELECT * FROM high_value_sales;",
+                        result: {
+                            headers: ["sale_id", "product_id", "quantity", "price", "sale_date", "employee_id"],
+                            data: [
+                                [1, 101, 5, 999.99, "2023-10-01", 201],
+                                [3, 101, 3, 999.99, "2023-10-03", 201]
+                            ]
+                        }
+                    },
+                    {
+                        name: "CREATE INDEX",
+                        description: "Create index for faster queries",
+                        query: "CREATE INDEX idx_product_id ON sales_records(product_id);",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "Index 'idx_product_id' created on sales_records table"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "CREATE UNIQUE INDEX",
+                        description: "Create unique index",
+                        query: "CREATE UNIQUE INDEX idx_email ON customers(email);",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "Unique index 'idx_email' created on customers table"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "DROP VIEW",
+                        description: "Delete view",
+                        query: "DROP VIEW high_value_sales;",
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "View 'high_value_sales' deleted successfully"]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 13,
+                title: "Stored Procedures & Functions",
+                icon: "fas fa-code",
+                description: "Create reusable SQL code blocks.",
+                functionsCount: 4,
+                
+                sampleTable: {
+                    title: "Orders Table",
+                    headers: ["order_id", "customer_id", "amount", "order_date"],
+                    data: [
+                        [1001, 201, 150.00, "2023-10-01"],
+                        [1002, 202, 200.00, "2023-10-02"],
+                        [1003, 201, 75.00, "2023-10-03"]
+                    ]
+                },
+                
+                functions: [
+                    {
+                        name: "CREATE PROCEDURE",
+                        description: "Create stored procedure",
+                        query: `CREATE PROCEDURE GetCustomerOrders(IN cust_id INT)
+BEGIN
+    SELECT * FROM orders WHERE customer_id = cust_id;
+END;`,
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "Procedure 'GetCustomerOrders' created successfully"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "CALL PROCEDURE",
+                        description: "Execute stored procedure",
+                        query: "CALL GetCustomerOrders(201);",
+                        result: {
+                            headers: ["order_id", "customer_id", "amount", "order_date"],
+                            data: [
+                                [1001, 201, 150.00, "2023-10-01"],
+                                [1003, 201, 75.00, "2023-10-03"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "CREATE FUNCTION",
+                        description: "Create user-defined function",
+                        query: `CREATE FUNCTION CalculateDiscount(price DECIMAL(10,2), discount_rate DECIMAL(5,2))
+RETURNS DECIMAL(10,2)
+BEGIN
+    RETURN price * (1 - discount_rate/100);
+END;`,
+                        result: {
+                            headers: ["Status", "Message"],
+                            data: [
+                                ["Success", "Function 'CalculateDiscount' created successfully"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "USE FUNCTION",
+                        description: "Use user-defined function",
+                        query: "SELECT product_name, price, CalculateDiscount(price, 10) AS discounted_price FROM products;",
+                        result: {
+                            headers: ["product_name", "price", "discounted_price"],
+                            data: [
+                                ["Laptop", 999.99, 899.99],
+                                ["Mouse", 25.50, 22.95]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 14,
+                title: "Window Functions",
+                icon: "fas fa-window-maximize",
+                description: "Perform calculations across a set of table rows related to current row.",
+                functionsCount: 6,
+                
+                sampleTable: {
+                    title: "Sales Table (Sample Data)",
+                    headers: ["sale_id", "product", "salesperson", "amount", "sale_date", "region"],
+                    data: [
+                        [1, "Laptop", "John", 999.99, "2023-10-01", "North"],
+                        [2, "Mouse", "John", 25.50, "2023-10-02", "North"],
+                        [3, "Keyboard", "Jane", 45.99, "2023-10-03", "South"],
+                        [4, "Monitor", "Jane", 300.00, "2023-10-04", "South"],
+                        [5, "Laptop", "Bob", 999.99, "2023-10-05", "East"],
+                        [6, "Mouse", "Alice", 25.50, "2023-10-06", "West"],
+                        [7, "Keyboard", "Alice", 45.99, "2023-10-07", "West"],
+                        [8, "Monitor", "Bob", 300.00, "2023-10-08", "East"]
+                    ]
+                },
+                
+                functions: [
+                    {
+                        name: "ROW_NUMBER()",
+                        description: "Assign unique sequential integer to rows",
+                        query: "SELECT salesperson, product, amount, ROW_NUMBER() OVER (ORDER BY amount DESC) AS rank FROM sales;",
+                        result: {
+                            headers: ["salesperson", "product", "amount", "rank"],
+                            data: [
+                                ["John", "Laptop", 999.99, 1],
+                                ["Bob", "Laptop", 999.99, 2],
+                                ["Jane", "Monitor", 300.00, 3],
+                                ["Bob", "Monitor", 300.00, 4],
+                                ["Jane", "Keyboard", 45.99, 5],
+                                ["Alice", "Keyboard", 45.99, 6],
+                                ["John", "Mouse", 25.50, 7],
+                                ["Alice", "Mouse", 25.50, 8]
+                            ]
+                        }
+                    },
+                    {
+                        name: "RANK()",
+                        description: "Rank rows with gaps for ties",
+                        query: "SELECT salesperson, region, amount, RANK() OVER (PARTITION BY region ORDER BY amount DESC) AS region_rank FROM sales;",
+                        result: {
+                            headers: ["salesperson", "region", "amount", "region_rank"],
+                            data: [
+                                ["John", "North", 999.99, 1],
+                                ["John", "North", 25.50, 2],
+                                ["Jane", "South", 300.00, 1],
+                                ["Jane", "South", 45.99, 2],
+                                ["Bob", "East", 999.99, 1],
+                                ["Bob", "East", 300.00, 2],
+                                ["Alice", "West", 45.99, 1],
+                                ["Alice", "West", 25.50, 2]
+                            ]
+                        }
+                    },
+                    {
+                        name: "DENSE_RANK()",
+                        description: "Rank rows without gaps for ties",
+                        query: "SELECT product, amount, DENSE_RANK() OVER (ORDER BY amount DESC) AS price_rank FROM sales;",
+                        result: {
+                            headers: ["product", "amount", "price_rank"],
+                            data: [
+                                ["Laptop", 999.99, 1],
+                                ["Laptop", 999.99, 1],
+                                ["Monitor", 300.00, 2],
+                                ["Monitor", 300.00, 2],
+                                ["Keyboard", 45.99, 3],
+                                ["Keyboard", 45.99, 3],
+                                ["Mouse", 25.50, 4],
+                                ["Mouse", 25.50, 4]
+                            ]
+                        }
+                    },
+                    {
+                        name: "SUM() OVER()",
+                        description: "Running total using window function",
+                        query: "SELECT salesperson, sale_date, amount, SUM(amount) OVER (ORDER BY sale_date) AS running_total FROM sales;",
+                        result: {
+                            headers: ["salesperson", "sale_date", "amount", "running_total"],
+                            data: [
+                                ["John", "2023-10-01", 999.99, 999.99],
+                                ["John", "2023-10-02", 25.50, 1025.49],
+                                ["Jane", "2023-10-03", 45.99, 1071.48],
+                                ["Jane", "2023-10-04", 300.00, 1371.48],
+                                ["Bob", "2023-10-05", 999.99, 2371.47],
+                                ["Alice", "2023-10-06", 25.50, 2396.97],
+                                ["Alice", "2023-10-07", 45.99, 2442.96],
+                                ["Bob", "2023-10-08", 300.00, 2742.96]
+                            ]
+                        }
+                    },
+                    {
+                        name: "AVG() OVER() with PARTITION BY",
+                        description: "Average per group using window function",
+                        query: "SELECT salesperson, product, amount, AVG(amount) OVER (PARTITION BY salesperson) AS avg_salesperson_amount FROM sales;",
+                        result: {
+                            headers: ["salesperson", "product", "amount", "avg_salesperson_amount"],
+                            data: [
+                                ["Alice", "Mouse", 25.50, 35.75],
+                                ["Alice", "Keyboard", 45.99, 35.75],
+                                ["Bob", "Laptop", 999.99, 649.99],
+                                ["Bob", "Monitor", 300.00, 649.99],
+                                ["Jane", "Keyboard", 45.99, 172.99],
+                                ["Jane", "Monitor", 300.00, 172.99],
+                                ["John", "Laptop", 999.99, 512.75],
+                                ["John", "Mouse", 25.50, 512.75]
+                            ]
+                        }
+                    },
+                    {
+                        name: "LEAD() and LAG()",
+                        description: "Access previous/next row values",
+                        query: "SELECT salesperson, sale_date, amount, LAG(amount) OVER (ORDER BY sale_date) AS prev_amount, LEAD(amount) OVER (ORDER BY sale_date) AS next_amount FROM sales;",
+                        result: {
+                            headers: ["salesperson", "sale_date", "amount", "prev_amount", "next_amount"],
+                            data: [
+                                ["John", "2023-10-01", 999.99, null, 25.50],
+                                ["John", "2023-10-02", 25.50, 999.99, 45.99],
+                                ["Jane", "2023-10-03", 45.99, 25.50, 300.00],
+                                ["Jane", "2023-10-04", 300.00, 45.99, 999.99],
+                                ["Bob", "2023-10-05", 999.99, 300.00, 25.50],
+                                ["Alice", "2023-10-06", 25.50, 999.99, 45.99],
+                                ["Alice", "2023-10-07", 45.99, 25.50, 300.00],
+                                ["Bob", "2023-10-08", 300.00, 45.99, null]
+                            ]
+                        }
+                    }
+                ]
+            },
+            
+            {
+                id: 15,
+                title: "CASE WHEN & Data Cleaning",
+                icon: "fas fa-broom",
+                description: "Conditional logic and data cleaning techniques in SQL.",
+                functionsCount: 7,
+                
+                sampleTable: {
+                    title: "Raw_Data Table (Before Cleaning)",
+                    headers: ["id", "customer_name", "email", "phone", "age", "purchase_amount", "status"],
+                    data: [
+                        [1, "John Doe", "JOHN@EMAIL.COM", "123-456-7890", "25", "150.50", "Active"],
+                        [2, "Jane Smith", "jane.smith@email", "2345678901", "thirty", "200", "Inactive"],
+                        [3, "Bob Wilson", "bob@email.com", "345-678-9012", "40", "75.25", "active"],
+                        [4, "Alice Brown", "alice@email.com", "", "28", "300.75", "pending"],
+                        [5, "", "charlie@email.com", "567-890-1234", "35", "0", "Active"],
+                        [6, "David Lee", "david.lee@email.com", "678-901-2345", "22", "120.00", null]
+                    ]
+                },
+                
+                functions: [
+                    {
+                        name: "Simple CASE Statement",
+                        description: "Basic conditional logic",
+                        query: "SELECT customer_name, purchase_amount, CASE WHEN purchase_amount > 100 THEN 'High' WHEN purchase_amount > 50 THEN 'Medium' ELSE 'Low' END AS purchase_category FROM raw_data;",
+                        result: {
+                            headers: ["customer_name", "purchase_amount", "purchase_category"],
+                            data: [
+                                ["John Doe", "150.50", "High"],
+                                ["Jane Smith", "200", "High"],
+                                ["Bob Wilson", "75.25", "Medium"],
+                                ["Alice Brown", "300.75", "High"],
+                                ["", "0", "Low"],
+                                ["David Lee", "120.00", "High"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "CASE with Data Type Conversion",
+                        description: "Convert and clean data types",
+                        query: "SELECT id, age, CASE WHEN age REGEXP '^[0-9]+$' THEN CAST(age AS UNSIGNED) ELSE NULL END AS cleaned_age FROM raw_data;",
+                        result: {
+                            headers: ["id", "age", "cleaned_age"],
+                            data: [
+                                [1, "25", 25],
+                                [2, "thirty", null],
+                                [3, "40", 40],
+                                [4, "28", 28],
+                                [5, "35", 35],
+                                [6, "22", 22]
+                            ]
+                        }
+                    },
+                    {
+                        name: "CASE for Standardizing Values",
+                        description: "Standardize inconsistent data",
+                        query: "SELECT customer_name, status, CASE WHEN LOWER(status) IN ('active', 'act') THEN 'Active' WHEN LOWER(status) IN ('inactive', 'inact') THEN 'Inactive' ELSE 'Unknown' END AS standardized_status FROM raw_data;",
+                        result: {
+                            headers: ["customer_name", "status", "standardized_status"],
+                            data: [
+                                ["John Doe", "Active", "Active"],
+                                ["Jane Smith", "Inactive", "Inactive"],
+                                ["Bob Wilson", "active", "Active"],
+                                ["Alice Brown", "pending", "Unknown"],
+                                ["", "Active", "Active"],
+                                ["David Lee", null, "Unknown"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "Data Cleaning - Missing Values",
+                        description: "Handle NULL and empty values",
+                        query: "SELECT id, COALESCE(NULLIF(customer_name, ''), 'Unknown') AS cleaned_name, COALESCE(NULLIF(phone, ''), 'Not Provided') AS cleaned_phone FROM raw_data;",
+                        result: {
+                            headers: ["id", "cleaned_name", "cleaned_phone"],
+                            data: [
+                                [1, "John Doe", "123-456-7890"],
+                                [2, "Jane Smith", "2345678901"],
+                                [3, "Bob Wilson", "345-678-9012"],
+                                [4, "Alice Brown", "Not Provided"],
+                                [5, "Unknown", "567-890-1234"],
+                                [6, "David Lee", "678-901-2345"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "Data Cleaning - Email Format",
+                        description: "Standardize email format",
+                        query: "SELECT email, CASE WHEN email LIKE '%@%.%' THEN LOWER(email) ELSE CONCAT(LOWER(email), '.com') END AS cleaned_email FROM raw_data;",
+                        result: {
+                            headers: ["email", "cleaned_email"],
+                            data: [
+                                ["JOHN@EMAIL.COM", "john@email.com"],
+                                ["jane.smith@email", "jane.smith@email.com"],
+                                ["bob@email.com", "bob@email.com"],
+                                ["alice@email.com", "alice@email.com"],
+                                ["charlie@email.com", "charlie@email.com"],
+                                ["david.lee@email.com", "david.lee@email.com"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "Data Cleaning - Phone Format",
+                        description: "Standardize phone number format",
+                        query: "SELECT phone, CASE WHEN LENGTH(REPLACE(phone, '-', '')) = 10 THEN CONCAT('(', SUBSTR(REPLACE(phone, '-', ''), 1, 3), ') ', SUBSTR(REPLACE(phone, '-', ''), 4, 3), '-', SUBSTR(REPLACE(phone, '-', ''), 7, 4)) ELSE phone END AS formatted_phone FROM raw_data;",
+                        result: {
+                            headers: ["phone", "formatted_phone"],
+                            data: [
+                                ["123-456-7890", "(123) 456-7890"],
+                                ["2345678901", "(234) 567-8901"],
+                                ["345-678-9012", "(345) 678-9012"],
+                                ["", ""],
+                                ["567-890-1234", "(567) 890-1234"],
+                                ["678-901-2345", "(678) 901-2345"]
+                            ]
+                        }
+                    },
+                    {
+                        name: "Comprehensive Data Cleaning Query",
+                        description: "Complete data cleaning example",
+                        query: `SELECT 
+    id,
+    COALESCE(NULLIF(customer_name, ''), 'Unknown') AS cleaned_name,
+    CASE WHEN email LIKE '%@%.%' THEN LOWER(email) ELSE CONCAT(LOWER(email), '.com') END AS cleaned_email,
+    CASE WHEN LENGTH(REPLACE(phone, '-', '')) = 10 
+         THEN CONCAT('(', SUBSTR(REPLACE(phone, '-', ''), 1, 3), ') ', 
+                     SUBSTR(REPLACE(phone, '-', ''), 4, 3), '-', 
+                     SUBSTR(REPLACE(phone, '-', ''), 7, 4)) 
+         ELSE COALESCE(NULLIF(phone, ''), 'Not Provided') 
+    END AS cleaned_phone,
+    CASE WHEN age REGEXP '^[0-9]+$' THEN CAST(age AS UNSIGNED) ELSE NULL END AS cleaned_age,
+    CAST(purchase_amount AS DECIMAL(10,2)) AS cleaned_amount,
+    CASE WHEN LOWER(status) IN ('active', 'act') THEN 'Active' 
+         WHEN LOWER(status) IN ('inactive', 'inact') THEN 'Inactive' 
+         ELSE 'Unknown' 
+    END AS cleaned_status
+FROM raw_data;`,
+                        result: {
+                            headers: ["id", "cleaned_name", "cleaned_email", "cleaned_phone", "cleaned_age", "cleaned_amount", "cleaned_status"],
+                            data: [
+                                [1, "John Doe", "john@email.com", "(123) 456-7890", 25, 150.50, "Active"],
+                                [2, "Jane Smith", "jane.smith@email.com", "(234) 567-8901", null, 200.00, "Inactive"],
+                                [3, "Bob Wilson", "bob@email.com", "(345) 678-9012", 40, 75.25, "Active"],
+                                [4, "Alice Brown", "alice@email.com", "Not Provided", 28, 300.75, "Unknown"],
+                                [5, "Unknown", "charlie@email.com", "(567) 890-1234", 35, 0.00, "Active"],
+                                [6, "David Lee", "david.lee@email.com", "(678) 901-2345", 22, 120.00, "Unknown"]
+                            ]
+                        }
+                    }
+                ],
+                
+                cheatSheet: {
+                    title: "Data Cleaning Cheat Sheet",
+                    items: [
+                        "1. Handle NULLs: COALESCE(column, default_value)",
+                        "2. Replace empty strings: NULLIF(column, '')",
+                        "3. Standardize text: UPPER(), LOWER(), TRIM()",
+                        "4. Validate emails: LIKE '%@%.%'",
+                        "5. Format phones: REPLACE(), SUBSTR(), CONCAT()",
+                        "6. Convert types: CAST(value AS type)",
+                        "7. Validate numbers: REGEXP '^[0-9]+$'",
+                        "8. Conditional logic: CASE WHEN THEN ELSE END",
+                        "9. Extract parts: SUBSTRING(column, start, length)",
+                        "10. Remove duplicates: DISTINCT or GROUP BY"
+                    ]
+                }
+            }
+        ];
+
+        // Data Cleaning Cheat Sheet Items with syntax and description
+        const dataCleaningCheatSheet = [
+            {
+                title: "1. Handle NULL Values",
+                syntax: "COALESCE(column_name, default_value)",
+                description: "Returns the first non-NULL value from the list",
+                useCase: "Replace NULL values with a meaningful default value"
+            },
+            {
+                title: "2. Replace Empty Strings",
+                syntax: "NULLIF(column_name, '')",
+                description: "Returns NULL if column equals empty string, otherwise returns column value",
+                useCase: "Convert empty strings to NULL for consistency"
+            },
+            {
+                title: "3. Standardize Text Case",
+                syntax: "UPPER(column_name)\nLOWER(column_name)",
+                description: "Convert text to uppercase or lowercase",
+                useCase: "Make text data consistent for comparisons"
+            },
+            {
+                title: "4. Trim Whitespace",
+                syntax: "TRIM(column_name)\nLTRIM(column_name)\nRTRIM(column_name)",
+                description: "Remove leading and trailing spaces from text",
+                useCase: "Clean up user input with extra spaces"
+            },
+            {
+                title: "5. Validate Email Format",
+                syntax: "column_name LIKE '%@%.%'",
+                description: "Check if email contains @ and . characters",
+                useCase: "Identify invalid email addresses"
+            },
+            {
+                title: "6. Extract Substrings",
+                syntax: "SUBSTRING(column_name, start_position, length)",
+                description: "Extract part of a string",
+                useCase: "Get area code from phone numbers"
+            },
+            {
+                title: "7. Replace Text",
+                syntax: "REPLACE(column_name, 'old_text', 'new_text')",
+                description: "Replace occurrences of old_text with new_text",
+                useCase: "Standardize abbreviations (St. → Street)"
+            },
+            {
+                title: "8. Pattern Matching",
+                syntax: "column_name LIKE 'pattern%'\ncolumn_name REGEXP 'regex_pattern'",
+                description: "Match text patterns using wildcards or regular expressions",
+                useCase: "Find phone numbers in specific format"
+            },
+            {
+                title: "9. Data Type Conversion",
+                syntax: "CAST(column_name AS data_type)\nCONVERT(data_type, column_name)",
+                description: "Convert between different data types",
+                useCase: "Convert string numbers to integers"
+            },
+            {
+                title: "10. Conditional Logic",
+                syntax: "CASE\n  WHEN condition1 THEN result1\n  WHEN condition2 THEN result2\n  ELSE default_result\nEND",
+                description: "Apply conditional transformations",
+                useCase: "Categorize data based on ranges"
+            },
+            {
+                title: "11. Format Phone Numbers",
+                syntax: "CONCAT('(', SUBSTR(REPLACE(phone, '-', ''), 1, 3), ') ', SUBSTR(REPLACE(phone, '-', ''), 4, 3), '-', SUBSTR(REPLACE(phone, '-', ''), 7, 4))",
+                description: "Standardize phone number format",
+                useCase: "Convert all phones to (XXX) XXX-XXXX format"
+            },
+            {
+                title: "12. Remove Duplicates",
+                syntax: "SELECT DISTINCT column_name\nSELECT column_name FROM table GROUP BY column_name",
+                description: "Get unique values from a column",
+                useCase: "Find distinct categories or clean duplicate records"
+            },
+            {
+                title: "13. Date Formatting",
+                syntax: "DATE_FORMAT(date_column, '%Y-%m-%d')\nDATE_FORMAT(date_column, '%W, %M %d, %Y')",
+                description: "Format dates in various ways",
+                useCase: "Standardize date display format"
+            },
+            {
+                title: "14. Handle Invalid Dates",
+                syntax: "STR_TO_DATE(date_string, '%Y-%m-%d')\nCASE WHEN date_string REGEXP '^[0-9]{4}-[0-9]{2}-[0-9]{2}$' THEN STR_TO_DATE(date_string, '%Y-%m-%d') ELSE NULL END",
+                description: "Convert and validate date strings",
+                useCase: "Convert string dates to proper DATE type"
+            },
+            {
+                title: "15. Numeric Validation",
+                syntax: "column_name REGEXP '^[0-9]+$'\nCAST(column_name AS DECIMAL(10,2))",
+                description: "Check if value is numeric and convert",
+                useCase: "Clean numeric fields with text characters"
+            }
+        ];
+
+        // DOM Elements
+        const topicList = document.getElementById('topicList');
+        const content = document.getElementById('content');
+        const topicIcons = document.getElementById('topicIcons');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const overlay = document.getElementById('overlay');
+        const sidebar = document.getElementById('sidebar');
+        const backToTop = document.getElementById('backToTop');
+        const progressBar = document.getElementById('progressBar');
+        const searchInput = document.getElementById('searchInput');
+        const cheatSheetModal = document.getElementById('cheatSheetModal');
+        const closeCheatSheet = document.getElementById('closeCheatSheet');
+        const cheatSheetItems = document.getElementById('cheatSheetItems');
+
+        let currentTopicIndex = 0;
+        let filteredTopics = [...sqlTopics];
+
+        // Initialize
+        function init() {
+            renderTopicList();
+            renderTopicIcons();
+            loadTopic(0);
+            renderCheatSheet();
+            setupEventListeners();
+            setupScrollEvents();
+        }
+
+        // Render Cheat Sheet
+        function renderCheatSheet() {
+            cheatSheetItems.innerHTML = '';
+            dataCleaningCheatSheet.forEach(item => {
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'cheat-sheet-item';
+                itemDiv.innerHTML = `
+                    <div class="cheat-sheet-item-title">${item.title}</div>
+                    <div class="cheat-sheet-syntax">${item.syntax}</div>
+                    <div class="cheat-sheet-desc">${item.description}</div>
+                    <div class="cheat-sheet-use"><strong>Use Case:</strong> ${item.useCase}</div>
+                `;
+                cheatSheetItems.appendChild(itemDiv);
+            });
+        }
+
+        // Open Cheat Sheet Modal
+        function openCheatSheet() {
+            cheatSheetModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Close Cheat Sheet Modal
+        function closeCheatSheetModal() {
+            cheatSheetModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Render Topic List
+        function renderTopicList() {
+            topicList.innerHTML = '';
+            filteredTopics.forEach((topic, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <i class="${topic.icon}"></i>
+                    ${topic.title}
+                    <span class="topic-count">${topic.functionsCount}</span>
+                `;
+                li.addEventListener('click', () => {
+                    setActiveTopic(index);
+                    closeMobileMenu();
+                });
+                
+                if (index === currentTopicIndex) {
+                    li.classList.add('active');
+                }
+                
+                topicList.appendChild(li);
+            });
+        }
+
+        // Render Topic Icons
+        function renderTopicIcons() {
+            topicIcons.innerHTML = '';
+            sqlTopics.forEach((topic, index) => {
+                const icon = document.createElement('div');
+                icon.className = 'topic-icon';
+                icon.innerHTML = `<i class="${topic.icon}"></i>`;
+                icon.title = topic.title;
+                icon.addEventListener('click', () => {
+                    setActiveTopic(index);
+                });
+                topicIcons.appendChild(icon);
+            });
+        }
+
+        // Set Active Topic
+        function setActiveTopic(index) {
+            currentTopicIndex = index;
+            
+            // Remove active class from all
+            document.querySelectorAll('.topic-list li').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Add active class to clicked
+            if (topicList.children[index]) {
+                topicList.children[index].classList.add('active');
+            }
+            
+            // Load topic
+            loadTopic(index);
+        }
+
+        // Load Topic Content
+        function loadTopic(index) {
+            const topic = filteredTopics[index];
+            
+            let contentHTML = `
+                <div class="topic-header">
+                    <h2><i class="${topic.icon}"></i> ${topic.title}</h2>
+                    <p class="topic-description">${topic.description}</p>
+                </div>
+            `;
+            
+            // Add Data Cleaning Cheat Sheet button for topic 15
+            if (topic.id === 15) {
+                contentHTML += `
+                    <button class="open-cheat-sheet-btn" onclick="openCheatSheet()">
+                        <i class="fas fa-book"></i> Open Data Cleaning Cheat Sheet
+                    </button>
+                `;
+            }
+            
+            // Sample Table
+            if (topic.sampleTable) {
+                contentHTML += `
+                    <div class="section">
+                        <h3 class="section-title">Sample Table</h3>
+                        <div class="sample-table">
+                            <div class="table-title">${topic.sampleTable.title}</div>
+                            <table class="sql-table">
+                                <thead>
+                                    <tr>
+                                        ${topic.sampleTable.headers.map(header => `<th>${header}</th>`).join('')}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${topic.sampleTable.data.map(row => `
+                                        <tr>
+                                            ${row.map(cell => `<td>${cell}</td>`).join('')}
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else if (topic.sampleTables) {
+                topic.sampleTables.forEach((table, i) => {
+                    contentHTML += `
+                        <div class="section">
+                            <h3 class="section-title">Sample Table ${i + 1}</h3>
+                            <div class="sample-table">
+                                <div class="table-title">${table.title}</div>
+                                <table class="sql-table">
+                                    <thead>
+                                        <tr>
+                                            ${table.headers.map(header => `<th>${header}</th>`).join('')}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        ${table.data.map(row => `
+                                            <tr>
+                                                ${row.map(cell => `<td>${cell}</td>`).join('')}
+                                            </tr>
+                                        `).join('')}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    `;
+                });
+            }
+            
+            // Cheat Sheet (for CASE WHEN & Data Cleaning topic)
+            if (topic.cheatSheet) {
+                contentHTML += `
+                    <div class="cheat-sheet">
+                        <h4>${topic.cheatSheet.title}</h4>
+                        <ul>
+                            ${topic.cheatSheet.items.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+            
+            // Functions/Queries Section
+            contentHTML += `
+                <div class="section">
+                    <h3 class="section-title">SQL Functions & Queries (${topic.functionsCount} examples)</h3>
+            `;
+            
+            topic.functions.forEach(func => {
+                // Highlight SQL keywords in query
+                let highlightedQuery = func.query;
+                const keywords = ['SELECT', 'FROM', 'WHERE', 'INSERT', 'INTO', 'VALUES', 'UPDATE', 'SET', 'DELETE', 'CREATE', 'TABLE', 'ALTER', 'DROP', 'VIEW', 'INDEX', 'PROCEDURE', 'FUNCTION', 'BEGIN', 'END', 'IN', 'OUT', 'RETURNS', 'CALL', 'AS', 'JOIN', 'ON', 'GROUP BY', 'ORDER BY', 'HAVING', 'AND', 'OR', 'NOT', 'INNER', 'LEFT', 'RIGHT', 'FULL', 'OUTER', 'UNION', 'INTERSECT', 'EXCEPT', 'DISTINCT', 'COUNT', 'SUM', 'AVG', 'MIN', 'MAX', 'UPPER', 'LOWER', 'CONCAT', 'LENGTH', 'SUBSTRING', 'TRIM', 'REPLACE', 'NOW', 'CURDATE', 'CURTIME', 'DATE', 'DATEDIFF', 'DATE_ADD', 'DATE_FORMAT', 'ROW_NUMBER', 'RANK', 'DENSE_RANK', 'OVER', 'PARTITION BY', 'LEAD', 'LAG', 'CASE', 'WHEN', 'THEN', 'ELSE', 'END', 'COALESCE', 'NULLIF', 'REGEXP', 'CAST'];
+                
+                keywords.forEach(keyword => {
+                    const regex = new RegExp(`\\b${keyword}\\b`, 'gi');
+                    highlightedQuery = highlightedQuery.replace(regex, `<span class="sql-keyword">${keyword}</span>`);
+                });
+                
+                contentHTML += `
+                    <div style="margin-bottom: 2rem;">
+                        <h4 style="color: #0d6efd; margin-bottom: 0.5rem; font-size: 1rem;">${func.name}</h4>
+                        <p style="margin-bottom: 0.5rem; color: #666; font-size: 0.9rem;">${func.description}</p>
+                        
+                        <div class="query-box">
+                            ${highlightedQuery}
+                        </div>
+                        
+                        <div class="result-table">
+                            <div class="result-title">Query Result</div>
+                            <table class="sql-table">
+                                <thead>
+                                    <tr>
+                                        ${func.result.headers.map(header => `<th>${header}</th>`).join('')}
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${func.result.data.map(row => `
+                                        <tr>
+                                            ${row.map(cell => `<td>${cell}</td>`).join('')}
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            });
+            
+            // Navigation Buttons
+            contentHTML += `
+                </div>
+                <div class="navigation-buttons">
+                    ${currentTopicIndex > 0 ? `
+                        <button class="nav-btn" onclick="loadPreviousTopic()">
+                            <i class="fas fa-arrow-left"></i> Previous Topic
+                        </button>
+                    ` : '<div></div>'}
+                    
+                    ${currentTopicIndex < filteredTopics.length - 1 ? `
+                        <button class="nav-btn" onclick="loadNextTopic()">
+                            Next Topic <i class="fas fa-arrow-right"></i>
+                        </button>
+                    ` : ''}
+                </div>
+            `;
+            
+            content.innerHTML = contentHTML;
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Load Previous Topic
+        function loadPreviousTopic() {
+            if (currentTopicIndex > 0) {
+                setActiveTopic(currentTopicIndex - 1);
+            }
+        }
+
+        // Load Next Topic
+        function loadNextTopic() {
+            if (currentTopicIndex < filteredTopics.length - 1) {
+                setActiveTopic(currentTopicIndex + 1);
+            }
+        }
+
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Mobile menu toggle
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            overlay.addEventListener('click', closeMobileMenu);
+            
+            // Back to top button
+            backToTop.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+            
+            // Search functionality
+            searchInput.addEventListener('input', handleSearch);
+            
+            // Cheat sheet modal
+            closeCheatSheet.addEventListener('click', closeCheatSheetModal);
+            cheatSheetModal.addEventListener('click', (e) => {
+                if (e.target === cheatSheetModal) {
+                    closeCheatSheetModal();
+                }
+            });
+            
+            // Make functions available globally
+            window.loadPreviousTopic = loadPreviousTopic;
+            window.loadNextTopic = loadNextTopic;
+            window.openCheatSheet = openCheatSheet;
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+            document.body.style.overflow = sidebar.classList.contains('active') ? 'hidden' : 'auto';
+        }
+
+        // Close Mobile Menu
+        function closeMobileMenu() {
+            sidebar.classList.remove('active');
+            overlay.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Handle Search
+        function handleSearch(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            if (searchTerm.trim() === '') {
+                filteredTopics = [...sqlTopics];
+            } else {
+                filteredTopics = sqlTopics.filter(topic => 
+                    topic.title.toLowerCase().includes(searchTerm) ||
+                    topic.description.toLowerCase().includes(searchTerm) ||
+                    topic.functions.some(func => 
+                        func.name.toLowerCase().includes(searchTerm) ||
+                        func.description.toLowerCase().includes(searchTerm)
+                    )
+                );
+            }
+            
+            currentTopicIndex = 0;
+            renderTopicList();
+            
+            if (filteredTopics.length > 0) {
+                loadTopic(0);
+            } else {
+                content.innerHTML = `
+                    <div class="topic-header">
+                        <h2><i class="fas fa-search"></i> No Results Found</h2>
+                        <p class="topic-description">No topics match your search. Try a different keyword.</p>
+                    </div>
+                `;
+            }
+        }
+
+        // Setup Scroll Events
+        function setupScrollEvents() {
+            window.addEventListener('scroll', () => {
+                // Progress bar
+                const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+                const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                const scrolled = (winScroll / height) * 100;
+                progressBar.style.width = scrolled + '%';
+                
+                // Back to top button
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('active');
+                } else {
+                    backToTop.classList.remove('active');
+                }
+            });
+        }
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
